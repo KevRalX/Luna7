@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale+1.0">
+    <title>LunaTab</title>
+    <link rel="stylesheet" href="luna7.css">
+
+    <!-- Add to <head> -->
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+</script>
+
+</head>
+<body>
+  <header>
+  	<h1>LunaTab Dashboard</h1>
+  </header>
+
+  <div class="container">
+  	<!--Team Input Form-->
+  	<section class="card">
+  		<h2>Add Team Info</h2>
+  		  <form id="teamForm">
+  		  	<input type="text" id="teamName" placeholder="TeamName" required>
+  		  	<input type="text" id="institution" placeholder="Institution">
+  		  	<button type="submit">Enter</button>
+  		</form>
+  	</section>
+
+
+  	<!--Round Management-->
+    <section class="card">
+    	<h2>Schedule Round</h2>
+    	<form id="roundForm">
+    		<select id="team1" required></select>
+    		<span>VS.</span>
+    		<select id="team2" required></select>
+    		<button type="submit">Schedule Match</button>
+    	</form>
+    </section>
+
+    <!--Leaderboard-->
+    <section class="card">
+      <h2>Leaderboard</h2>
+      <table id="leaderboard">
+        <thead>
+          <tr>
+             <th>Rank</th>
+             <th>Team</th>
+             <th>Wins</th>
+             <th>Speaker Points</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+    	<h2>Enter Round Results</h2>
+    	<form id="scoreForm">
+    		<select id="roundSelector" required>
+    			<option value="">Select a Round</option>
+    		</select>
+    		<div class="score-inputs">
+    		<label>Team 1 Score: <input type="number" id="team1Score" min="0" max="100" required></label><br/>
+    		<label>Team 2 Score:<input type="number" id="team2Score" min="0" max="100" required></label>
+    		</div>
+    	<button type="submit">Submit Scores</button>
+    	</form>
+    </section>			
+ </div>
+ 
+ <script src="luna7.js"></script>
+</body>
+</html>
